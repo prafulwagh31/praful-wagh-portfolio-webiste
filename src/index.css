@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Outfit', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --color-ink: #0a0b10;
+  --color-ink-soft: #12141c;
+  --color-ink-card: #161922;
+  --color-ink-border: #242836;
+  --color-mist: #8b92a8;
+  --color-snow: #f0f2f7;
+  --color-cyan: #22d3ee;
+  --color-violet: #a78bfa;
+  --color-rose: #fb7185;
+  --color-amber: #fbbf24;
+  --color-emerald: #34d399;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-ink);
+  color: var(--color-snow);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-cyan) 35%, transparent);
+  color: white;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-mist);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #22d3ee 0%, #a78bfa 50%, #fb7185 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-border {
+  position: relative;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.5), rgba(167, 139, 250, 0.4), rgba(251, 113, 133, 0.3));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.glow-cyan {
+  box-shadow: 0 0 40px -10px rgba(34, 211, 238, 0.35);
+}
+
+.mesh-bg {
+  background-image:
+    radial-gradient(at 20% 20%, rgba(34, 211, 238, 0.12) 0px, transparent 50%),
+    radial-gradient(at 80% 10%, rgba(167, 139, 250, 0.14) 0px, transparent 45%),
+    radial-gradient(at 60% 80%, rgba(251, 113, 133, 0.08) 0px, transparent 50%),
+    radial-gradient(at 10% 70%, rgba(52, 211, 153, 0.06) 0px, transparent 40%);
+}
+
+.grid-pattern {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.skill-bar-fill {
+  background: linear-gradient(90deg, #22d3ee, #a78bfa);
+}
